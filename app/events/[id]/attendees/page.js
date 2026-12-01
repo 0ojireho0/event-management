@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import AnsweredFormsDialog from "@/components/dashboard/answered-forms-dialog";
 import VotingActivityDialog from "@/components/dashboard/voting-activity-dialog";
 import { AttendanceShareControl } from "@/components/attendees/attendance-share-control";
+import AttendeeCsvImportDialog from "@/components/attendees/attendee-csv-import-dialog";
 import api from "@/lib/api";
 import { buildAllRegistrantsCsv, buildAttendeeExportData } from "@/lib/attendee-export.mjs";
 import { getAttendeesChannelName, getEcho } from "@/lib/echo";
@@ -30,6 +31,7 @@ export default function EventAttendeesPage() {
   const [checkingIn, setCheckingIn] = useState(null);
   const [exportingFormat, setExportingFormat] = useState("");
   const [actionError, setActionError] = useState("");
+  const [importOpen, setImportOpen] = useState(false);
   const [selectedRegistration, setSelectedRegistration] = useState(null);
   const [selectedVotingRegistration, setSelectedVotingRegistration] = useState(null);
   const [selectedSeatRegistration, setSelectedSeatRegistration] = useState(null);
@@ -541,6 +543,14 @@ export default function EventAttendeesPage() {
         </div>
       </div>
 
+      {importOpen && (
+        <AttendeeCsvImportDialog
+          key={id}
+          eventSlug={id}
+          fields={data.event.active_registration_form?.fields ?? []}
+          onOpenChange={setImportOpen}
+        />
+      )}
       <AnsweredFormsDialog
         registration={selectedRegistration}
         open={Boolean(selectedRegistration)}
