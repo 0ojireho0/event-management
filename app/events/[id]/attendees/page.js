@@ -243,9 +243,9 @@ export default function EventAttendeesPage() {
     try {
       const { data: response } = await api.post(`/api/events/${id}/registrations/${resendRegistration.id}/resend-confirmation`);
       const status = response?.email_status;
-      setResendStatus(status === "queued" || status === "disabled" ? status : "error");
-    } catch {
-      setResendStatus("error");
+      setResendStatus(status === "queued" || status === "disabled" ? status : "unconfirmed");
+    } catch (error) {
+      setResendStatus(error?.response ? "error" : "unconfirmed");
     } finally {
       resendRequestPending.current = false;
     }
@@ -655,6 +655,9 @@ export default function EventAttendeesPage() {
             )}
             {resendStatus === "error" && (
               <p role="alert" className="rounded-lg bg-[#ffdad6] px-3 py-2 text-sm font-medium text-[#93000a]">The QR email could not be queued. Please try again.</p>
+            )}
+            {resendStatus === "unconfirmed" && (
+              <p role="alert" className="rounded-lg bg-[#fff4ee] px-3 py-2 text-sm font-medium text-[#6f625b]">Couldn’t confirm whether the QR email was queued. Ask the attendee to check their inbox before retrying.</p>
             )}
 
             <DialogFooter>
